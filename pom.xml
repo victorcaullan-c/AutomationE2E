@@ -14,11 +14,11 @@
         <maven.compiler.target>17</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
-        <selenium.version>4.21.0</selenium.version>
+        <selenium.version>4.43.0</selenium.version>
         <cucumber.version>7.18.1</cucumber.version>
         <junit.version>4.13.2</junit.version>
-        <jackson.version>2.17.1</jackson.version>
-        <webdrivermanager.version>5.8.0</webdrivermanager.version>
+        <jackson.version>2.15.2</jackson.version>
+       <webdrivermanager.version>6.3.4</webdrivermanager.version>
         <surefire.version>3.2.5</surefire.version>
         <compiler.plugin.version>3.11.0</compiler.plugin.version>
     </properties>
@@ -29,6 +29,7 @@
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
             <version>${selenium.version}</version>
+
         </dependency>
 
         <!-- Cucumber -->
