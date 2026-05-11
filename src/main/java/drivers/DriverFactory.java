@@ -11,13 +11,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class DriverFactory {
-//    public static void createDriver(){
-//        WebDriverManager.chromedriver().setup();
-//        WebDriver driver = new ChromeDriver();
-//        driver.manage().window().maximize();
-//        driver.manage().timeouts().pageLoadTimeout(Duration.ofSeconds(20));
-//        DriverManager.setDriver(driver);
-//    }
+
     public static void createDriver() {
         WebDriverManager.chromedriver().setup();
 
@@ -33,12 +27,9 @@ public class DriverFactory {
         options.setExperimentalOption("prefs", prefs);
         options.addArguments("--disable-notifications");
         options.addArguments("--disable-popup-blocking");
-        // AGREGAR estos argumentos para desactivar el gestor de contraseñas:
+        // options para desactivar el gestor de contraseñas:
         options.addArguments("--disable-blink-features=AutomationControlled");
         options.addArguments("--disable-save-password-bubble"); // Desactiva popup de guardar contraseña
-
-        // Excluir switches de automatización que Chrome usa
-        // options.setExperimentalOption("excludeSwitches", new String[]{"enable-automation"});
 
         WebDriver driver = new ChromeDriver(options);
         driver.manage().window().maximize();
