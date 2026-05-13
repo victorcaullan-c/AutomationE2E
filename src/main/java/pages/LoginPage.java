@@ -4,10 +4,6 @@ package pages;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import org.openqa.selenium.support.ui.WebDriverWait;
-
-import java.time.Duration;
 
 public class LoginPage extends BasePage{
 
@@ -32,6 +28,8 @@ public LoginPage(WebDriver driver){
     private static final String XPATH_CLICBUTTON_VALUE = "//input[@value='%s']";
     private static final String XPATH_H2_MESSAGE="//h2[contains(text(),'%s')]";
     private static final String XPATH_BUTTON_TEXT="//button[contains(text(),'%s')]";
+    private static final String XPATH_H3_MESSAGE="//h3[contains(text(),'%s')]";
+    private static final String XPATH_SPAN_TEXT="//span[contains(text(),'%s')]";
 
 
 
@@ -94,6 +92,18 @@ public LoginPage(WebDriver driver){
     public boolean isVisibleMessageHDos(String message){
         By selector = By.xpath(String.format(XPATH_H2_MESSAGE, message));
        return isVisible(selector);
+
+    }
+
+    public boolean isVisibleMessageLogin(String message){
+        By selector = By.xpath(String.format(XPATH_H3_MESSAGE, message));
+        return isVisible(selector);
+
+    }
+
+    public boolean isVisibleSpanText(String text){
+        By selector = By.xpath(String.format(XPATH_SPAN_TEXT, text));
+        return isVisible(selector);
 
     }
 

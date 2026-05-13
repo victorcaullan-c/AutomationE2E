@@ -9,12 +9,14 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import io.cucumber.datatable.DataTable;
-import org.apache.hc.core5.util.Asserts;
+
 import pages.LoginPage;
 
-import java.io.IOException;
+
 import java.util.List;
 import java.util.Map;
+
+import static org.apache.hc.core5.util.Asserts.*;
 
 public class LoginSteps {
     private final ConfigTestData testData = JsonConfigReader.getTestData();
@@ -41,6 +43,20 @@ public class LoginSteps {
 
         loginPage.login(selectedUser.getUsername(), selectedUser.getPassword());
 
+    }
+    @Given("ingresa usuario {string} y {string}")
+    public void ingresaUsuarioAndPass(String username, String pass) {
+        loginPage.login(username, pass);
+
+    }
+
+    @And("se valida mensaje {string}")
+    public void validaMensajeLogin(String messageLogin) {
+        if (loginPage.isVisibleSpanText(messageLogin) || loginPage.isVisibleMessageLogin(messageLogin)) {
+            System.out.println("Se visualiza " + messageLogin);
+        }else{
+            System.out.println("No se visualiza " + messageLogin);
+        }
     }
 
     @And("selecciona producto {string}")

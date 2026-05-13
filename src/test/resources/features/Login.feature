@@ -3,6 +3,18 @@ Feature: Login a SauceDemo
   Background:
     Given el usuario navega a la pagina de SauceDemo
 
+  @LoginOutline
+  Scenario Outline: Validar login con múltiples usuarios
+    Given el usuario navega a la pagina de SauceDemo
+    When ingresa usuario "<usuario>" y "<password>"
+    Then se valida mensaje "<mensajeEsperado>"
+
+    Examples:
+      | usuario        | password       | mensajeEsperado                                                           |
+      | standard_user  | secret_sauce   | Products                                                                  |
+      | locked_out_user| secret_sauce   | Epic sadface: Sorry, this user has been locked out.                       |
+      | standard_user  | wrong_pass     | Epic sadface: Username and password do not match any user in this service |
+
   @LoginCase1
   Scenario: Usuario ingresa a la pagina Sauce Demo e agrega producto al carro
     Given ingresa las credenciales de usuario "standard_user"
