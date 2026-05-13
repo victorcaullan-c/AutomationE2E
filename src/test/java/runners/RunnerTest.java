@@ -15,9 +15,8 @@ import java.util.Locale;
                 "config"
         },plugin = {
                 "pretty",
-        "html:target/cucumber-reports/cucumber.html"
-//        "json:target/cucumber-reports/cucumber.json",
-//        "junit:target/cucumber-reports/cucumber.xml"
+        "html:reports/cucumber-reports/cucumber.html"
+
 
 }, monochrome = true,
         tags = "@LoginCase3"

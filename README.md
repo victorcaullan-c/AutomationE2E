@@ -5,15 +5,17 @@ Este proyecto implementa automatización de pruebas End-to-End (E2E) sobre aplic
 ## Tecnologías Utilizadas
 
 - **Java 17**
-- **Maven**
-- **Cucumber (BDD)**
-- **JUnit**
-- **Selenium**
+- **Maven 3.11.0**
+- **Cucumber 7.18.1 (BDD)**
+- **JUnit 4.13.2**
+- **Selenium  4.43.0**
 
 ---
 
 ## Estructura del Proyecto
-
+├── reports
+|    └── cucumber-reports
+|         └── cucumber.html        # Reportes en .html
 ├── src
 │   ├── main
 │   │   └── java
@@ -22,14 +24,13 @@ Este proyecto implementa automatización de pruebas End-to-End (E2E) sobre aplic
 |   |       └── pages
 |   |       └── steps
 │   └── test
-│   |    ├── java
-│   |    │   └── runners              # Runners de Cucumber
-│   |    └── resources
-│   |        └── features             # Archivos .feature de Cucumber
-|   |        └── testdata             # Archivo .json
-|   └── target
-|        └── cucumber-reports        # Reportes en .html
+│        ├── java
+│        │   └── runners              # Runners de Cucumber
+│        └── resources
+│            └── features             # Archivos .feature de Cucumber
+|            └── testdata             # Archivo .json
 ├── pom.xml                          # Archivo de configuración de Maven
+├── conclusion.md
 └── README.md
 
 
@@ -39,4 +40,4 @@ Este proyecto implementa automatización de pruebas End-to-End (E2E) sobre aplic
    ya que cada escenario cuenta con su @tag en el archivo feature.
 
 ## Reportes Cucumber
-1. Los reportes se generan despues de finaliza la ejecucion, en formato html. en la ruta 'target/cucumber-reports'.
+1. Los reportes se generan despues de finaliza la ejecucion, en formato html. en la ruta 'reports\cucumber-reports'.
